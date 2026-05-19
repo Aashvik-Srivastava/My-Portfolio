@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aashvik Srivastava | BCA Student & Developer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* Cyberpunk Theme */
+        :root {
+            --neon-green: #00ff9f;
+            --neon-pink: #ff00ff;
+            --neon-cyan: #00d4ff;
+            --neon-yellow: #ffff00;
+            --dark-bg: #0a0a0f;
+            --dark-secondary: #12121a;
+            --text: #e0e0e0;
+            --text-dim: #888;
+            --font-display: 'Orbitron', sans-serif;
+            --font-mono: 'Roboto Mono', monospace;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text);
+            font-family: var(--font-mono);
+            line-height: 1.8;
+        }
+
+        /* Grid Background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 255, 159, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 159, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* Header */
+        header {
+            background: rgba(10, 10, 15, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(0, 255, 159, 0.3);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--neon-green);
+            text-shadow: 0 0 10px var(--neon-green);
+            letter-spacing: 2px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--text);
+            text-decoration: none;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--neon-green);
+            text-shadow: 0 0 10px var(--neon-green);
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6rem 2rem 4rem;
+            text-align: center;
+        }
+
+        .hero-content h1 {
+            font-family: var(--font-display);
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-content h1 span {
+            color: var(--neon-cyan);
+            text-shadow: 0 0 30px var(--neon-cyan);
+            display: block;
+        }
+
+        .hero-content .subtitle {
+            font-size: 1.3rem;
+            color: var(--neon-pink);
+            margin-bottom: 1.5rem;
+            font-family: var(--font-display);
+        }
+
+        .tagline {
+            color: var(--text-dim);
+            font-size: 1rem;
+            margin: 1.5rem 0;
+            border-left: 3px solid var(--neon-green);
+            padding-left: 1rem;
+            text-align: left;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .location {
+            color: var(--text-dim);
+            font-size: 0.9rem;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.8rem 2rem;
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            text-decoration: none;
+            border: 2px solid var(--neon-green);
+            color: var(--neon-green);
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            background: var(--neon-green);
+            color: var(--dark-bg);
+            box-shadow: 0 0 20px var(--neon-green);
+        }
+
+        .btn-secondary {
+            border-color: var(--neon-pink);
+            color: var(--neon-pink);
+        }
+
+        .btn-secondary:hover {
+            background: var(--neon-pink);
+            color: var(--dark-bg);
+            box-shadow: 0 0 20px var(--neon-pink);
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: 1.8rem;
+            margin-bottom: 2.5rem;
+            color: var(--text);
+        }
+
+        .section-title span {
+            color: var(--neon-cyan);
+            text-shadow: 0 0 15px var(--neon-cyan);
+        }
+
+        /* About */
+        .about-content {
+            background: var(--dark-secondary);
+            padding: 2rem;
+            border: 1px solid var(--neon-green);
+        }
+
+        .about-content p {
+            margin-bottom: 1rem;
+            color: var(--text-dim);
+        }
+
+        .highlight {
+            color: var(--neon-yellow);
+        }
+
+        /* Skills Grid */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .skill-card {
+            background: var(--dark-secondary);
+            padding: 1.5rem;
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .skill-card:hover {
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+            transform: translateY(-5px);
+        }
+
+        .skill-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .skill-name {
+            font-family: var(--font-display);
+            color: var(--neon-cyan);
+            font-size: 0.95rem;
+        }
+
+        /* Projects Grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .project-card {
+            background: var(--dark-secondary);
+            padding: 1.5rem;
+            border: 1px solid rgba(255, 0, 255, 0.3);
+            transition: all 0.3s;
+        }
+
+        .project-card:hover {
+            border-color: var(--neon-pink);
+            box-shadow: 0 0 25px rgba(255, 0, 255, 0.3);
+            transform: translateY(-5px);
+        }
+
+        .project-card h3 {
+            font-family: var(--font-display);
+            color: var(--neon-green);
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-card p {
+            color: var(--text-dim);
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+        }
+
+        .tech-stack {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .tech-tag {
+            background: rgba(0, 255, 159, 0.1);
+            color: var(--neon-green);
+            padding: 0.2rem 0.6rem;
+            font-size: 0.7rem;
+            border: 1px solid var(--neon-green);
+        }
+
+        /* Education */
+        .education-card {
+            background: var(--dark-secondary);
+            padding: 1.5rem 2rem;
+            border: 1px solid rgba(255, 255, 0, 0.3);
+            margin-bottom: 1rem;
+        }
+
+        .education-card h3 {
+            font-family: var(--font-display);
+            color: var(--neon-yellow);
+            font-size: 1rem;
+        }
+
+        .education-card .year {
+            color: var(--neon-cyan);
+            font-size: 0.85rem;
+            margin: 0.3rem 0;
+        }
+
+        /* Certification */
+        .cert-card {
+            background: var(--dark-secondary);
+            padding: 1.5rem 2rem;
+            border: 1px solid var(--neon-pink);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .cert-icon {
+            font-size: 2rem;
+        }
+
+        .cert-info h3 {
+            font-family: var(--font-display);
+            color: var(--neon-pink);
+            font-size: 1rem;
+        }
+
+        .cert-info p {
+            color: var(--text-dim);
+            font-size: 0.85rem;
+        }
+
+        /* Contact */
+        .contact {
+            text-align: center;
+            background: var(--dark-secondary);
+            border: 2px solid var(--neon-green);
+            padding: 3rem 2rem;
+        }
+
+        .contact p {
+            color: var(--text-dim);
+            margin-bottom: 2rem;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-link {
+            padding: 0.8rem 1.5rem;
+            border: 1px solid var(--neon-cyan);
+            color: var(--neon-cyan);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .contact-link:hover {
+            background: var(--neon-cyan);
+            color: var(--dark-bg);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background: var(--dark-secondary);
+            border-top: 1px solid rgba(0, 255, 159, 0.2);
+            color: var(--text-dim);
+            font-size: 0.8rem;
+        }
+
+        footer span {
+            color: var(--neon-green);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .hero .subtitle { font-size: 1rem; }
+            nav { display: none; }
+            .skills-grid { grid-template-columns: repeat(2, 1fr); }
+            .projects-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <div class="logo">&lt;AASHVIK/&gt;</div>
+            <nav>
+                <ul>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#education">Education</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>AASHVIK <span>SRIVASTAVA</span></h1>
+            <p class="subtitle">// BCA Student & Developer</p>
+            <div class="tagline">
+                <p>Seeking a <span class="highlight">PAID WORK-FROM-HOME INTERNSHIP</span> to gain real-world industry experience.</p>
+                <p>Python Enthusiast | Problem Solver | Building the Future with Code</p>
+            </div>
+            <p class="location">📍 Lucknow, Uttar Pradesh, India</p>
+            <div class="btn-group">
+                <a href="#projects" class="btn">View Projects</a>
+                <a href="https://github.com/Aashvik-Srivastava" target="_blank" class="btn btn-secondary">GitHub</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <h2 class="section-title">About <span>Me</span></h2>
+        <div class="about-content">
+            <p>I'm a 3rd year BCA student passionate about software development and building real-world applications. I have strong knowledge of <span class="highlight">Python, Java, JavaScript, HTML, CSS, and SQL</span>.</p>
+            <p>I'm actively seeking a <span class="highlight">PAID work-from-home internship</span> to gain hands-on industry experience and contribute to meaningful projects.</p>
+            <p>I love solving problems, building automation tools, and exploring AI/ML. I've completed a Web App Development course from Simplify.</p>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <h2 class="section-title">My <span>Skills</span></h2>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <div class="skill-icon">🐍</div>
+                <div class="skill-name">Python</div>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon">☕</div>
+                <div class="skill-name">Java</div>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon">📜</div>
+                <div class="skill-name">JavaScript</div>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon">🎨</div>
+                <div class="skill-name">HTML/CSS</div>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon">🗄️</div>
+                <div class="skill-name">SQL</div>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon">🔧</div>
+                <div class="skill-name">VS Code</div>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon">🐙</div>
+                <div class="skill-name">GitHub</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <h2 class="section-title">My <span>Projects</span></h2>
+        <div class="projects-grid">
+            <div class="project-card">
+                <h3>🧩 Sudoku Solver</h3>
+                <p>Smart algorithm that solves Sudoku puzzles automatically using backtracking techniques.</p>
+                <div class="tech-stack">
+                    <span class="tech-tag">Python</span>
+                </div>
+            </div>
+            <div class="project-card">
+                <h3>🎨 AI Image Generator</h3>
+                <p>AI-powered application that generates images from text descriptions using ML models.</p>
+                <div class="tech-stack">
+                    <span class="tech-tag">Python</span>
+                    <span class="tech-tag">AI/ML</span>
+                </div>
+            </div>
+            <div class="project-card">
+                <h3>📚 Library Management</h3>
+                <p>Complete system to manage books, issue/return records, and track member information.</p>
+                <div class="tech-stack">
+                    <span class="tech-tag">Python</span>
+                    <span class="tech-tag">MySQL</span>
+                </div>
+            </div>
+            <div class="project-card">
+                <h3>🔐 Password Analyzer</h3>
+                <p>Security tool that analyzes password strength and provides improvement suggestions.</p>
+                <div class="tech-stack">
+                    <span class="tech-tag">Python</span>
+                </div>
+            </div>
+            <div class="project-card">
+                <h3>🎯 Number Guessing Game</h3>
+                <p>Interactive CLI game where players guess a random number with hints.</p>
+                <div class="tech-stack">
+                    <span class="tech-tag">Python</span>
+                </div>
+            </div>
+            <div class="project-card">
+                <h3>💰 Expense Tracker</h3>
+                <p>Personal finance app to track income, expenses, and generate monthly reports.</p>
+                <div class="tech-stack
